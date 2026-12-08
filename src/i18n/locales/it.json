@@ -51,7 +51,11 @@
     "close": "Chiudi",
     "prev_image": "Immagine precedente",
     "next_image": "Immagine successiva",
-    "go_to_image": "Vai all'immagine"
+    "go_to_image": "Vai all'immagine",
+    "zoom_image": "Ingrandisci immagine",
+    "share": "Condividi",
+    "link_copied": "Link copiato",
+    "send_email": "Invia email"
   },
   "projects": {
     "eyebrow": "Lavori selezionati",
@@ -59,6 +63,8 @@
     "subtitle": "Prodotti creati da zero e siti realizzati per clienti.",
     "own": "Progetti personali",
     "client": "Per clienti",
+    "filter_all": "Tutti",
+    "filter_label": "Filtra progetti",
     "in_progress": "In sviluppo",
     "labels": {
       "challenge": "La sfida",
@@ -322,12 +328,19 @@
     "github": "GitHub",
     "cv": "Curriculum",
     "cv_hint": "PDF aggiornato",
-    "copy_hint": "Clicca per copiare"
+    "copy_hint": "Clicca per copiare",
+    "vcard": "Salva contatto",
+    "vcard_hint": "Scheda .vcf per telefono",
+    "qr": "Codice QR",
+    "qr_hint": "Mostra per condividere",
+    "qr_title": "Condividi portfolio",
+    "qr_subtitle": "Inquadra con la fotocamera per aprire il portfolio o salva il contatto sul telefono."
   },
   "footer": {
     "rights": "Tutti i diritti riservati.",
     "built": "Realizzato con Next.js, Tailwind CSS e Framer Motion.",
-    "back_to_top": "Torna su"
+    "back_to_top": "Torna su",
+    "local_time": "Ora locale"
   },
   "cmdk": {
     "placeholder": "Cerca una sezione, un progetto o un'azione…",
@@ -340,6 +353,9 @@
     "open_whatsapp": "Scrivi su WhatsApp",
     "open_linkedin": "Apri LinkedIn",
     "open_github": "Apri GitHub",
+    "share": "Condividi pagina",
+    "save_vcard": "Salva contatto (.vcf)",
+    "show_qr": "Mostra codice QR",
     "navigate": "naviga",
     "select": "apri",
     "close": "chiudi"

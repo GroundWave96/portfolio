@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Share2, X } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { SITE_URL } from "@/data/profile";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { BrowserFrame } from "./BrowserFrame";
+import { ImageLightbox } from "./ImageLightbox";
 import { projectPath } from "@/lib/i18nPaths";
+import { useShare } from "@/lib/contactActions";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -17,6 +21,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { t, lang } = useLanguage();
+  const share = useShare();
+  const [lightbox, setLightbox] = useState<number | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -28,6 +34,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
+      if (lightbox !== null) return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
@@ -53,7 +60,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = prevOverflow;
       returnTo?.focus?.({ preventScroll: true });
     };
-  }, [project, onClose]);
+  }, [project, onClose, lightbox]);
 
   const copy = project ? t.projects.items[project.id] : null;
 
@@ -103,7 +110,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="overflow-y-auto overscroll-contain px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-7">
-              <BrowserFrame images={project.images} alts={copy.alts} url={project.links.live} interval={0} large priority sizes="(min-width: 768px) 720px, 100vw" />
+              <BrowserFrame
+                images={project.images}
+                alts={copy.alts}
+                url={project.links.live}
+                interval={0}
+                large
+                keyboard={lightbox === null}
+                onZoom={setLightbox}
+                priority
+                sizes="(min-width: 768px) 720px, 100vw"
+              />
 
               <p className="mt-6 text-pretty text-zinc-300">{copy.summary}</p>
 
@@ -147,16 +164,34 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <ArrowUpRight className="size-4" aria-hidden />
                   </a>
                 )}
-                <a
+                <Link
                   href={projectPath(lang, project.slug)}
+                  onClick={onClose}
                   className="glass inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium text-zinc-200 transition-[transform,background-color] hover:bg-zinc-800/60 active:scale-[0.97]"
                 >
                   {t.projects.page.full_page}
                   <ArrowRight className="size-4" aria-hidden />
-                </a>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    share({
+                      title: copy.title,
+                      text: copy.summary,
+                      url: `${SITE_URL}${projectPath(lang, project.slug)}`,
+                    })
+                  }
+                  aria-label={t.actions.share}
+                  className="glass inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-zinc-300 transition-[transform,background-color,color] hover:bg-zinc-800/60 hover:text-white active:scale-[0.97]"
+                >
+                  <Share2 className="size-4" aria-hidden />
+                  {t.actions.share}
+                </button>
               </div>
             </div>
           </motion.div>
+
+          <ImageLightbox images={project.images} alts={copy.alts} index={lightbox} onChange={setLightbox} />
         </motion.div>
       )}
     </AnimatePresence>

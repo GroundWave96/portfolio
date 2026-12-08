@@ -1,4 +1,0 @@
-User-Agent: *
-Allow: /
-
-Sitemap: https://gabrielpimentel.pages.dev/sitemap.xml

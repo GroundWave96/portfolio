@@ -51,7 +51,11 @@
     "close": "Fechar",
     "prev_image": "Imagem anterior",
     "next_image": "Próxima imagem",
-    "go_to_image": "Ir para a imagem"
+    "go_to_image": "Ir para a imagem",
+    "zoom_image": "Ampliar imagem",
+    "share": "Compartilhar",
+    "link_copied": "Link copiado",
+    "send_email": "Enviar e-mail"
   },
   "projects": {
     "eyebrow": "Trabalho selecionado",
@@ -59,6 +63,8 @@
     "subtitle": "Produtos que criei do zero e sites que entreguei para clientes.",
     "own": "Projetos próprios",
     "client": "Para clientes",
+    "filter_all": "Todos",
+    "filter_label": "Filtrar projetos",
     "in_progress": "Em desenvolvimento",
     "labels": {
       "challenge": "O desafio",
@@ -322,12 +328,19 @@
     "github": "GitHub",
     "cv": "Currículo",
     "cv_hint": "PDF atualizado",
-    "copy_hint": "Clique para copiar"
+    "copy_hint": "Clique para copiar",
+    "vcard": "Salvar contato",
+    "vcard_hint": "Cartão .vcf para celular",
+    "qr": "QR Code",
+    "qr_hint": "Mostrar para compartilhar",
+    "qr_title": "Compartilhar portfólio",
+    "qr_subtitle": "Aponte a câmera para abrir o portfólio ou salve o contato direto no celular."
   },
   "footer": {
     "rights": "Todos os direitos reservados.",
     "built": "Feito com Next.js, Tailwind CSS e Framer Motion.",
-    "back_to_top": "Voltar ao topo"
+    "back_to_top": "Voltar ao topo",
+    "local_time": "Horário local"
   },
   "cmdk": {
     "placeholder": "Busque uma seção, projeto ou ação…",
@@ -340,6 +353,9 @@
     "open_whatsapp": "Conversar no WhatsApp",
     "open_linkedin": "Abrir LinkedIn",
     "open_github": "Abrir GitHub",
+    "share": "Compartilhar página",
+    "save_vcard": "Salvar contato (.vcf)",
+    "show_qr": "Mostrar QR Code",
     "navigate": "navegar",
     "select": "abrir",
     "close": "fechar"

@@ -3,8 +3,36 @@
 import { CodeXml, Database, Languages, MapPin, GraduationCap, Workflow, Wrench, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { skillGroups } from "@/data/career";
+import { projects } from "@/data/projects";
+import { FILTER_PROJECTS_EVENT } from "@/lib/sections";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
+
+function hasProjectFor(skill: string) {
+  const needle = skill.toLowerCase();
+  return projects.some((p) => p.stack.some((s) => s.toLowerCase().includes(needle) || needle.includes(s.toLowerCase())));
+}
+
+function SkillTag({ skill }: { skill: string }) {
+  if (!hasProjectFor(skill)) {
+    return <li className="tag">{skill}</li>;
+  }
+  const onClick = () => {
+    window.dispatchEvent(new CustomEvent(FILTER_PROJECTS_EVENT, { detail: skill }));
+    document.getElementById("projetos")?.scrollIntoView({ behavior: "smooth" });
+  };
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onClick}
+        className="tag cursor-pointer transition-colors hover:border-zinc-500 hover:bg-zinc-800/90 hover:text-white"
+      >
+        {skill}
+      </button>
+    </li>
+  );
+}
 
 const groups: { key: keyof typeof skillGroups; icon: LucideIcon; tint: string }[] = [
   { key: "data", icon: Database, tint: "text-sky-300 bg-sky-400/10" },
@@ -60,9 +88,7 @@ export function About() {
                 </div>
                 <ul className="flex flex-wrap gap-1.5">
                   {skillGroups[key].map((s) => (
-                    <li key={s} className="tag">
-                      {s}
-                    </li>
+                    <SkillTag key={s} skill={s} />
                   ))}
                 </ul>
               </div>
@@ -79,9 +105,7 @@ export function About() {
               </div>
               <ul className="flex flex-wrap gap-1.5">
                 {skillGroups.tools.map((s) => (
-                  <li key={s} className="tag">
-                    {s}
-                  </li>
+                  <SkillTag key={s} skill={s} />
                 ))}
               </ul>
             </div>

@@ -10,7 +10,8 @@ const url = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 /** One entry per language version, each listing its siblings (hreflang). */
 function entries(pathFor: (lang: Lang) => string, priority: number): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(LANGS.map((l) => [HTML_LANG[l], url(pathFor(l))]));
+  const languages: Record<string, string> = Object.fromEntries(LANGS.map((l) => [HTML_LANG[l], url(pathFor(l))]));
+  languages["x-default"] = url(pathFor("pt"));
   return LANGS.map((lang) => ({
     url: url(pathFor(lang)),
     lastModified: new Date(),

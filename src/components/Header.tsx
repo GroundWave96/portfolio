@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring, type Transition } from "framer-motion";
 import { Search } from "lucide-react";
 import { Logo } from "./Logo";
@@ -11,6 +12,10 @@ import { OPEN_PALETTE_EVENT, SECTIONS, useActiveSection } from "@/lib/sections";
 import { homePath } from "@/lib/i18nPaths";
 
 const spring: Transition = { type: "spring", stiffness: 320, damping: 30, mass: 0.6 };
+const emptySubscribe = () => () => {};
+const getShortcut = () =>
+  /(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
+const getServerShortcut = () => "Ctrl K";
 
 /** onHome=false (project pages): section links point back to the home page of the current language. */
 export function Header({ onHome = true }: { onHome?: boolean }) {
@@ -19,6 +24,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
   const { splash, hadSplash } = useIntro();
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
+  const shortcut = useSyncExternalStore(emptySubscribe, getShortcut, getServerShortcut);
   const headerRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll();
@@ -76,22 +82,31 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
               const isActive = active === s.id;
               return (
                 <li key={s.id}>
-                  <a
-                    href={`${base}#${s.id}`}
-                    aria-current={isActive ? "location" : undefined}
-                    className={`relative block rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
-                      isActive ? "text-zinc-50" : "text-zinc-400 hover:text-zinc-100"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 rounded-full bg-white/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                        transition={spring}
-                      />
-                    )}
-                    <span className="relative">{t.nav[s.label]}</span>
-                  </a>
+                  {onHome ? (
+                    <a
+                      href={`#${s.id}`}
+                      aria-current={isActive ? "location" : undefined}
+                      className={`relative block rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                        isActive ? "text-zinc-50" : "text-zinc-400 hover:text-zinc-100"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="absolute inset-0 rounded-full bg-white/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                          transition={spring}
+                        />
+                      )}
+                      <span className="relative">{t.nav[s.label]}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={`${base}#${s.id}`}
+                      className="relative block rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-zinc-400 transition-colors hover:text-zinc-100"
+                    >
+                      <span className="relative">{t.nav[s.label]}</span>
+                    </Link>
+                  )}
                 </li>
               );
             })}
@@ -108,7 +123,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
           >
             <Search className="size-4" aria-hidden />
             <kbd className="hidden rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 xl:inline">
-              Ctrl K
+              {shortcut}
             </kbd>
           </button>
           <div className="hidden sm:block">
@@ -155,16 +170,26 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ ...spring, delay: 0.04 * i }}
                 >
-                  <a
-                    href={`${base}#${s.id}`}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between rounded-2xl px-3 py-3 text-[17px] tracking-tight transition-colors hover:bg-white/5 ${
-                      active === s.id ? "text-white" : "text-zinc-300"
-                    }`}
-                  >
-                    {t.nav[s.label]}
-                    {active === s.id && <span className="size-1.5 rounded-full bg-zinc-300" aria-hidden />}
-                  </a>
+                  {onHome ? (
+                    <a
+                      href={`#${s.id}`}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center justify-between rounded-2xl px-3 py-3 text-[17px] tracking-tight transition-colors hover:bg-white/5 ${
+                        active === s.id ? "text-white" : "text-zinc-300"
+                      }`}
+                    >
+                      {t.nav[s.label]}
+                      {active === s.id && <span className="size-1.5 rounded-full bg-zinc-300" aria-hidden />}
+                    </a>
+                  ) : (
+                    <Link
+                      href={`${base}#${s.id}`}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between rounded-2xl px-3 py-3 text-[17px] tracking-tight text-zinc-300 transition-colors hover:bg-white/5"
+                    >
+                      {t.nav[s.label]}
+                    </Link>
+                  )}
                 </motion.li>
               ))}
             </ul>

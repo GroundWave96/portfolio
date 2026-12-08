@@ -39,6 +39,8 @@ export function useActiveSection() {
   return active;
 }
 
-/** Lets the header and the command palette ask the Projects section to open a project. */
+/** Lets the header, about skills and command palette coordinate dialogs and filters. */
 export const OPEN_PROJECT_EVENT = "portfolio:open-project";
 export const OPEN_PALETTE_EVENT = "portfolio:open-palette";
+export const OPEN_QR_EVENT = "portfolio:open-qr";
+export const FILTER_PROJECTS_EVENT = "portfolio:filter-projects";

@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Copy, CornerDownLeft, FileText, Globe, Hash, Layers, Search } from "lucide-react";
+import { ArrowUpRight, Copy, CornerDownLeft, FileText, Globe, Hash, Layers, QrCode, Search, Share2, UserPlus } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { projects } from "@/data/projects";
 import { profile, whatsappUrl } from "@/data/profile";
-import { OPEN_PALETTE_EVENT, OPEN_PROJECT_EVENT, SECTIONS } from "@/lib/sections";
+import { OPEN_PALETTE_EVENT, OPEN_PROJECT_EVENT, OPEN_QR_EVENT, SECTIONS } from "@/lib/sections";
 import { homePath, projectPath } from "@/lib/i18nPaths";
 import { useCopyEmail } from "@/lib/useCopyEmail";
+import { downloadVCard, useShare } from "@/lib/contactActions";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./BrandIcons";
 
 interface Item {
@@ -28,7 +30,9 @@ const LANG_NAMES = { pt: "Português", en: "English", es: "Español", it: "Itali
 
 export function CommandPalette() {
   const { t, lang, setLang, languages } = useLanguage();
+  const router = useRouter();
   const copyEmail = useCopyEmail();
+  const share = useShare();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
@@ -81,7 +85,7 @@ export function CommandPalette() {
     const goTo = (id: string) => () => {
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "smooth" });
-      else window.location.assign(`${homePath(lang)}#${id}`);
+      else router.push(`${homePath(lang)}#${id}`);
     };
     const openUrl = (url: string) => () => window.open(url, "_blank", "noopener,noreferrer");
     return [
@@ -102,7 +106,7 @@ export function CommandPalette() {
         icon: <Layers className="size-4" />,
         run: () => {
           const section = document.getElementById("projetos");
-          if (!section) return window.location.assign(projectPath(lang, p.slug));
+          if (!section) return router.push(projectPath(lang, p.slug));
           section.scrollIntoView({ behavior: "smooth" });
           window.dispatchEvent(new CustomEvent(OPEN_PROJECT_EVENT, { detail: p.id }));
         },
@@ -115,6 +119,30 @@ export function CommandPalette() {
         keywords: "email e-mail mail",
         icon: <Copy className="size-4" />,
         run: copyEmail,
+      },
+      {
+        id: "share",
+        group: t.cmdk.actions,
+        label: t.cmdk.share,
+        keywords: "share compartilhar link url",
+        icon: <Share2 className="size-4" />,
+        run: () => share(),
+      },
+      {
+        id: "vcard",
+        group: t.cmdk.actions,
+        label: t.cmdk.save_vcard,
+        keywords: "vcard vcf contato contact telefone phone",
+        icon: <UserPlus className="size-4" />,
+        run: downloadVCard,
+      },
+      {
+        id: "qr",
+        group: t.cmdk.actions,
+        label: t.cmdk.show_qr,
+        keywords: "qr qrcode codigo compartilhar",
+        icon: <QrCode className="size-4" />,
+        run: () => window.dispatchEvent(new Event(OPEN_QR_EVENT)),
       },
       {
         id: "whatsapp",
@@ -155,7 +183,7 @@ export function CommandPalette() {
         run: () => setLang(l),
       })),
     ];
-  }, [t, lang, languages, setLang, copyEmail]);
+  }, [t, lang, languages, setLang, copyEmail, share, router]);
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());

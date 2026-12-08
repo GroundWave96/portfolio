@@ -37,10 +37,19 @@ export function HeroName({ name, ready }: { name: string; ready: boolean }) {
     const letters = Array.from(h1.querySelectorAll<HTMLSpanElement>("[data-letter]"));
     const weights = letters.map(() => REST);
     const zone = h1.closest("section") ?? h1;
+    let centers: { cx: number; cy: number }[] = [];
     let pointer: { x: number; y: number } | null = null;
     let visible = true;
     let raf = 0;
     const started = performance.now();
+
+    const measure = () => {
+      centers = letters.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+      });
+    };
+    measure();
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "mouse") pointer = { x: e.clientX, y: e.clientY };
@@ -56,9 +65,8 @@ export function HeroName({ name, ready }: { name: string; ready: boolean }) {
 
       letters.forEach((el, i) => {
         let target = REST;
-        if (pointer) {
-          const r = el.getBoundingClientRect();
-          const d = Math.hypot(r.left + r.width / 2 - pointer.x, (r.top + r.height / 2 - pointer.y) * 0.6);
+        if (pointer && centers[i]) {
+          const d = Math.hypot(centers[i].cx - pointer.x, (centers[i].cy - pointer.y) * 0.6);
           target = LIGHT + (HEAVY - LIGHT) * Math.max(0, 1 - d / REACH) ** 1.4;
         } else {
           // A bump that travels left to right across the name.
@@ -72,8 +80,14 @@ export function HeroName({ name, ready }: { name: string; ready: boolean }) {
       });
     };
 
-    const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) measure();
+    });
+    const ro = new ResizeObserver(measure);
     io.observe(h1);
+    ro.observe(h1);
+    window.addEventListener("scroll", measure, { passive: true });
     zone.addEventListener("pointermove", onMove as EventListener);
     zone.addEventListener("pointerleave", onLeave);
     raf = requestAnimationFrame(frame);
@@ -81,6 +95,8 @@ export function HeroName({ name, ready }: { name: string; ready: boolean }) {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      ro.disconnect();
+      window.removeEventListener("scroll", measure);
       zone.removeEventListener("pointermove", onMove as EventListener);
       zone.removeEventListener("pointerleave", onLeave);
     };

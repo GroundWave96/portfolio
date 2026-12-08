@@ -10,9 +10,17 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function RoleBlock({ role, showPromotion }: { role: Role; showPromotion: boolean }) {
+function RoleBlock({
+  role,
+  showPromotion,
+  defaultOpen = false,
+}: {
+  role: Role;
+  showPromotion: boolean;
+  defaultOpen?: boolean;
+}) {
   const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const copy = t.experience.roles[role.id];
   const current = role.end === null;
   const period = `${formatMonth(t, role.start)} – ${role.end ? formatMonth(t, role.end) : t.experience.present}`;
@@ -102,7 +110,7 @@ export function Experience() {
             className="absolute top-2 bottom-2 left-[5px] w-px origin-top bg-gradient-to-b from-sky-300 via-indigo-300 to-emerald-300"
           />
 
-          {companies.map((company) => {
+          {companies.map((company, companyIndex) => {
             const isCurrent = company.roles.some((r) => r.end === null);
             return (
               <motion.li
@@ -130,7 +138,12 @@ export function Experience() {
 
                 <div className={`flex flex-col gap-8 ${company.roles.length > 1 ? "border-l border-dashed border-zinc-800 pl-5" : ""}`}>
                   {company.roles.map((role, i) => (
-                    <RoleBlock key={role.id} role={role} showPromotion={company.roles.length > 1 && i === 0} />
+                    <RoleBlock
+                      key={role.id}
+                      role={role}
+                      showPromotion={company.roles.length > 1 && i === 0}
+                      defaultOpen={companyIndex === 0 && i === 0}
+                    />
                   ))}
                 </div>
               </motion.li>

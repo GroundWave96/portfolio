@@ -51,7 +51,11 @@
     "close": "Close",
     "prev_image": "Previous image",
     "next_image": "Next image",
-    "go_to_image": "Go to image"
+    "go_to_image": "Go to image",
+    "zoom_image": "Expand image",
+    "share": "Share",
+    "link_copied": "Link copied",
+    "send_email": "Send email"
   },
   "projects": {
     "eyebrow": "Selected work",
@@ -59,6 +63,8 @@
     "subtitle": "Products I built from scratch and websites I delivered for clients.",
     "own": "Personal projects",
     "client": "For clients",
+    "filter_all": "All",
+    "filter_label": "Filter projects",
     "in_progress": "In progress",
     "labels": {
       "challenge": "The challenge",
@@ -322,12 +328,19 @@
     "github": "GitHub",
     "cv": "Résumé",
     "cv_hint": "Up-to-date PDF",
-    "copy_hint": "Click to copy"
+    "copy_hint": "Click to copy",
+    "vcard": "Save contact",
+    "vcard_hint": "Mobile .vcf card",
+    "qr": "QR Code",
+    "qr_hint": "Show to share in person",
+    "qr_title": "Share portfolio",
+    "qr_subtitle": "Point your camera to open the portfolio, or save my contact straight to your phone."
   },
   "footer": {
     "rights": "All rights reserved.",
     "built": "Built with Next.js, Tailwind CSS and Framer Motion.",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "local_time": "Local time"
   },
   "cmdk": {
     "placeholder": "Search a section, project or action…",
@@ -340,6 +353,9 @@
     "open_whatsapp": "Chat on WhatsApp",
     "open_linkedin": "Open LinkedIn",
     "open_github": "Open GitHub",
+    "share": "Share page",
+    "save_vcard": "Save contact (.vcf)",
+    "show_qr": "Show QR Code",
     "navigate": "navigate",
     "select": "open",
     "close": "close"

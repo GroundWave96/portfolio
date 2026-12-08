@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { screenshotSrcSet } from "@/lib/images";
 
@@ -14,13 +14,27 @@ interface BrowserFrameProps {
   interval?: number;
   /** Larger arrows for the details dialog. */
   large?: boolean;
+  /** Listen to ArrowLeft / ArrowRight on the keyboard (for modals and full pages). */
+  keyboard?: boolean;
+  /** Optional handler to open the current screenshot in a fullscreen lightbox. */
+  onZoom?: (index: number) => void;
   priority?: boolean;
   /** Rendered width hint for srcset (phones pick the 720px copy). */
   sizes?: string;
 }
 
 /** Screenshots inside a minimal browser window, crossfading with dots and swipe. */
-export function BrowserFrame({ images, alts, url, interval = 4500, large = false, priority = false, sizes = "(min-width: 1024px) 640px, 100vw" }: BrowserFrameProps) {
+export function BrowserFrame({
+  images,
+  alts,
+  url,
+  interval = 4500,
+  large = false,
+  keyboard = false,
+  onZoom,
+  priority = false,
+  sizes = "(min-width: 1024px) 640px, 100vw",
+}: BrowserFrameProps) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -38,6 +52,23 @@ export function BrowserFrame({ images, alts, url, interval = 4500, large = false
     }, interval);
     return () => window.clearInterval(id);
   }, [interval, count, paused, inView]);
+
+  useEffect(() => {
+    if (!keyboard || count < 2) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target;
+      if (target instanceof HTMLElement && target.closest("input, textarea, [contenteditable]")) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setIndex((i) => (i + 1) % count);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setIndex((i) => (i - 1 + count) % count);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [keyboard, count]);
 
   const host = url ? url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : undefined;
 
@@ -88,6 +119,21 @@ export function BrowserFrame({ images, alts, url, interval = 4500, large = false
             className="absolute inset-0 h-full w-full cursor-grab object-cover object-top select-none active:cursor-grabbing"
           />
         </AnimatePresence>
+
+        {onZoom && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onZoom(index);
+            }}
+            aria-label={t.actions.zoom_image}
+            title={t.actions.zoom_image}
+            className="glass absolute top-2.5 right-2.5 z-10 flex size-8 items-center justify-center rounded-full text-zinc-200 opacity-80 transition-opacity hover:text-white group-hover/frame:opacity-100 focus-visible:opacity-100 sm:opacity-0"
+          >
+            <Maximize2 className="size-3.5" aria-hidden />
+          </button>
+        )}
 
         {count > 1 && (
           <>
