@@ -114,6 +114,26 @@
           "Pintando los colores del Megaminx"
         ]
       },
+      "gtavi": {
+        "title": "GTA VI Phone · WAiNK",
+        "summary": "Recreación interactiva del smartphone de GTA VI como PWA: escáner de autos en realidad aumentada con IA y precios FIPE en vivo, radio con 10 estaciones, mapa, propiedades y clima.",
+        "context": "Proyecto personal (fan-made)",
+        "challenge": "Combinar visión por computadora en tiempo real en el navegador, reconocimiento de vehículos con IA a costo cero y una interfaz fiel al teléfono del juego que se sienta nativa en el móvil.",
+        "highlights": [
+          "Detección de vehículos en el navegador con ONNX Runtime en un Web Worker, manteniendo fluida la cámara.",
+          "Cascada multimodelo de IA Vision en Cloudflare Pages Functions (Gemini, Groq, OpenRouter y Workers AI) con respaldo automático.",
+          "Ficha WAiNK del vehículo con consulta a la Tabla FIPE en vivo, equivalente en el juego y exportación de tarjeta en PNG.",
+          "Ecosistema completo de apps: Radio GTA VI con rueda de 10 estaciones y 399 pistas, mapa con Leaflet, inmuebles y clima en tiempo real.",
+          "Instalable como PWA a pantalla completa en móvil (con marco iFruit en escritorio) y soporte para 5 idiomas con moneda regional."
+        ],
+        "alts": [
+          "Pantalla de inicio del smartphone iFruit de GTA VI con 16 aplicaciones",
+          "Ficha WAiNK identificando un Chevrolet Corvette con valor FIPE en vivo",
+          "Radio GTA VI con rueda de 10 estaciones y reproductor de Flash FM",
+          "App Vice City Real Estate con propiedades disponibles",
+          "App de clima con pronóstico por hora y para 4 días"
+        ]
+      },
       "buscafe": {
         "title": "Buscafé",
         "summary": "Comparador de cafés brasileños: precio, precio por kg, historial de precios, notas de sabor, tueste y origen de varias tostadurías en un solo lugar.",

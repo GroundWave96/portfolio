@@ -114,6 +114,26 @@
           "Painting the Megaminx colours"
         ]
       },
+      "gtavi": {
+        "title": "GTA VI Phone · WAiNK",
+        "summary": "Interactive fan-made recreation of the GTA VI smartphone as a PWA: AI-powered AR car scanner with live FIPE pricing, 10-station radio wheel, interactive map, real estate and live weather.",
+        "context": "Personal project (fan-made)",
+        "challenge": "Combine real-time in-browser computer vision, zero-cost AI vehicle identification and a faithful phone OS interface that feels like a native app on mobile.",
+        "highlights": [
+          "On-device vehicle detection using ONNX Runtime inside a Web Worker to keep the camera viewfinder smooth.",
+          "Multi-model Vision AI fallback cascade on Cloudflare Pages Functions (Gemini, Groq, OpenRouter and Workers AI).",
+          "WAiNK-style vehicle dossier with live FIPE market value lookup, GTA equivalent and PNG card export.",
+          "Full suite of apps: GTA VI Radio with a 10-station wheel and 399 tracks, Leaflet map, properties catalogue and live weather.",
+          "Installable full-screen mobile PWA (with the iFruit frame on desktop) across 5 languages and regional currencies."
+        ],
+        "alts": [
+          "GTA VI iFruit smartphone home screen with 16 apps",
+          "WAiNK vehicle dossier identifying a Chevrolet Corvette with live FIPE pricing",
+          "GTA VI Radio with 10-station wheel and Flash FM player",
+          "Vice City Real Estate app listing available properties",
+          "Weather app with hourly and 4-day forecasts"
+        ]
+      },
       "buscafe": {
         "title": "Buscafé",
         "summary": "A Brazilian coffee comparison site: price, price per kg, price history, tasting notes, roast and origin from many roasters in one place.",
