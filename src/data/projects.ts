@@ -72,7 +72,7 @@ export const projects: Project[] = [
       "/projects/gtavi-clima.webp",
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "ONNX Runtime", "Cloudflare Workers AI", "PWA"],
-    links: { live: "https://gtavi-phone-app.pages.dev/" },
+    links: { live: "https://ifruitos.pages.dev/" },
   },
   {
     id: "buscafe",
